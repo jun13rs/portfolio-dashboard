@@ -1,28 +1,16 @@
-import yfinance as yf
 import sqlite3
+import yfinance as yf
 
-data = yf.download("AAPL", period="1y", auto_adjust=True)
+TICKERS = ["AAPL", "MSFT", "GOOGL", "AMZN", "SPY"]   # 5 tickers as strings, e.g. "AAPL". Include "SPY".
 
-prices=data['Close'].reset_index()
+data = yf.download(TICKERS, period="1y", auto_adjust=True)
 
-#keeping date and closing price only
+# wide table (one column per stock) -> long table (one row per stock per day)
+prices = data["Close"].reset_index().melt(id_vars="Date", var_name="ticker", value_name="close")
+prices = prices.rename(columns={"Date": "date"}).dropna()
+prices["date"] = prices["date"].dt.strftime("%Y-%m-%d")
 
-prices.columns = ['Date', 'Close']
-
-#simple coloumn name change
-
-prices['Date'] = prices['Date'].dt.strftime('%Y-%m-%d')
-#creating new coloumn with ticker name
-prices["ticker"] = "AAPL"
-
-#opening connection to database file and creates new file if doesnt exist
-conn = sqlite3.connect('portfolio.db')
-
-#saving the data to the database as sql table, if table already exists it will be replaced
-prices.to_sql('prices', conn, if_exists='replace', index=False)
-#closing the connection to the database
+conn = sqlite3.connect("portfolio.db")
+prices.to_sql("prices", conn, if_exists="replace", index=False)
 conn.close()
-# printing the number of rows saved to the database
-print(f"saved {len(prices)} rows to the database")
-
-
+print(f"Saved {len(prices)} rows for {len(TICKERS)} stocks")
