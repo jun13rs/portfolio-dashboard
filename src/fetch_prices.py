@@ -1,7 +1,16 @@
 import sqlite3
 import yfinance as yf
+import sys  
 
-TICKERS = ["AAPL", "MSFT", "GOOGL", "AMZN", "SPY"]   # 5 tickers as strings, e.g. "AAPL". Include "SPY".
+
+DEFAULT_TICKERS = ["AAPL", "AMZN", "MSFT", "GOOGL", "SPY"]
+
+if len(sys.argv) > 1:          # did the user type any tickers?
+    TICKERS = sys.argv[1:]      # take everything after the script name
+else:
+    TICKERS = DEFAULT_TICKERS
+
+print("Tracking:", TICKERS)  # 5 tickers as strings, e.g. "AAPL". Include "SPY".
 
 data = yf.download(TICKERS, period="1y", auto_adjust=True)
 
