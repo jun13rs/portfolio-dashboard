@@ -34,7 +34,6 @@ python src/export_csv.py                   # writes powerbi/*.csv for the dashbo
 - [x] Python ETL into SQLite
 - [x] Return and risk metrics with SQL window functions
 - [x] Power BI dashboard (Performance + Risk pages)
-- [ ] RAG feature: explain each stock's best/worst day from news, with sources
 
 ## Tech
 Python · pandas · yfinance · SQLite · SQL window functions · Power BI
