@@ -2,6 +2,10 @@
 
 Tracks how a stock portfolio performs and how risky it is. Python pulls a year of daily prices, SQL calculates return and risk metrics with window functions, and a Power BI dashboard visualizes the results.
 
+## Dashboard
+![Performance page](docs/performance.png)
+![Risk page](docs/risk.png)
+
 ## Pipeline
 ```
 Yahoo Finance → Python (yfinance, pandas) → SQLite → SQL metrics → CSV → Power BI

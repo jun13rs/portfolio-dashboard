@@ -1,7 +1,7 @@
 import sqlite3, math, os
 import pandas as pd
 
-QUERIES = ["daily_returns", "total_return", "volatility", "drawdown_runup", "best_worst_day"]
+QUERIES = ["daily_returns", "total_return", "volatility", "drawdown_runup", "best_worst_day", "growth"]
 
 conn = sqlite3.connect("portfolio.db")
 conn.create_function("SQRT", 1, math.sqrt)
